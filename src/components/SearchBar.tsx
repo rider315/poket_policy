@@ -18,7 +18,10 @@ export default function SearchBar({
 }) {
   return (
     <View style={styles.wrapper}>
-      <Text style={styles.icon}>{'⌕'}</Text>
+      <View style={styles.icon}>
+        <View style={styles.iconLens} />
+        <View style={styles.iconHandle} />
+      </View>
       <TextInput
         value={value}
         onChangeText={onChangeText}
@@ -55,10 +58,31 @@ const styles = StyleSheet.create({
     height: 46,
     gap: spacing.sm,
   },
+  // The magnifier is drawn from two views rather than a glyph, so it looks
+  // the same on every device font.
   icon: {
-    fontSize: 18,
-    color: colors.textSubtle,
-    transform: [{rotate: '90deg'}],
+    width: 18,
+    height: 18,
+  },
+  iconLens: {
+    position: 'absolute',
+    top: 1,
+    left: 1,
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    borderWidth: 1.6,
+    borderColor: colors.textSubtle,
+  },
+  iconHandle: {
+    position: 'absolute',
+    right: 0,
+    bottom: 2,
+    width: 7,
+    height: 1.8,
+    borderRadius: 1,
+    backgroundColor: colors.textSubtle,
+    transform: [{rotate: '45deg'}],
   },
   input: {
     flex: 1,
