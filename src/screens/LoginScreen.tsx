@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import {
+  Image,
   Pressable,
   ScrollView,
   StatusBar,
@@ -59,9 +60,12 @@ export default function LoginScreen() {
         ]}
         keyboardShouldPersistTaps="handled">
         <View style={styles.brand}>
-          <View style={styles.logo}>
-            <Text style={styles.logoText}>PP</Text>
-          </View>
+          <Image
+            source={require('../assets/logo.png')}
+            style={styles.logo}
+            resizeMode="contain"
+            accessibilityIgnoresInvertColors
+          />
           <Text style={styles.title}>PolicyPocket</Text>
           <Text style={styles.subtitle}>
             Your policies and claims, in one place.
@@ -151,18 +155,9 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm,
   },
   logo: {
-    width: 62,
-    height: 62,
-    borderRadius: radius.lg,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
+    width: 76,
+    height: 76,
     marginBottom: spacing.sm,
-  },
-  logoText: {
-    ...typography.title,
-    color: colors.white,
-    letterSpacing: 0.5,
   },
   title: {
     ...typography.display,
