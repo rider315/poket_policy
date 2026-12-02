@@ -10,6 +10,7 @@ import React, {
 
 import {createClaim, fetchClaims} from '../api/mockApi';
 import type {Claim, ClaimDraft} from '../types';
+import {mergeClaims} from '../utils/mergeClaims';
 
 /**
  * Owns the list of claims while the customer is signed in.
@@ -59,7 +60,9 @@ export function ClaimsProvider({children}: {children: React.ReactNode}) {
     setError(null);
     try {
       const loaded = await fetchClaims();
-      setClaims(loaded);
+      // Merged rather than replaced, so a refresh keeps the claims raised
+      // during this session. See `mergeClaims` for why.
+      setClaims(previous => mergeClaims(previous, loaded));
     } catch (caught) {
       setError(
         caught instanceof Error
