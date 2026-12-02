@@ -190,6 +190,9 @@ export default function RaiseClaimScreen({navigation, route}: Props) {
                 ?.navigate('ClaimsTab', {
                   screen: 'ClaimDetail',
                   params: {claimId: claim.id},
+                  // Keeps the claims list underneath, so the back button
+                  // returns to it instead of leaving the stack with one screen.
+                  initial: false,
                 });
             },
           },

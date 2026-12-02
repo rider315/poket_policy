@@ -37,9 +37,15 @@ export default function PolicyDetailScreen({navigation, route}: Props) {
   const openClaim = useCallback(
     (claimId: string) => {
       // Claims live in the other tab, so the jump goes through the parent.
+      // `initial: false` keeps the claims list underneath the detail screen,
+      // so the back button returns to it rather than to an empty stack.
       navigation
         .getParent<BottomTabNavigationProp<AppTabParamList>>()
-        ?.navigate('ClaimsTab', {screen: 'ClaimDetail', params: {claimId}});
+        ?.navigate('ClaimsTab', {
+          screen: 'ClaimDetail',
+          params: {claimId},
+          initial: false,
+        });
     },
     [navigation],
   );
