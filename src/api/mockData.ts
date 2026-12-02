@@ -1,0 +1,332 @@
+import type {Claim, Policy, User} from '../types';
+
+/**
+ * Canned data that stands in for a backend. `mockApi` is the only module that
+ * reads from here, so swapping in real HTTP calls later means touching one file.
+ */
+
+export const DEMO_USER: User = {
+  id: 'usr-1',
+  name: 'Aarav Mehta',
+  email: 'demo@policypocket.in',
+  memberSince: '2021-06-14',
+};
+
+export const POLICIES: Policy[] = [
+  {
+    id: 'pol-1',
+    policyNumber: 'PP-HLT-229104',
+    title: 'Family Health Shield',
+    category: 'Health',
+    status: 'Active',
+    insurer: 'Meridian General Insurance',
+    holderName: 'Aarav Mehta',
+    sumInsured: 1000000,
+    premium: 18400,
+    startDate: '2026-04-01',
+    endDate: '2027-03-31',
+    nominee: 'Sanya Mehta',
+    coverages: [
+      'In-patient hospitalisation up to the sum insured',
+      'Pre and post hospitalisation for 60 and 90 days',
+      'Day-care procedures across 540 listed treatments',
+      'Annual health check-up for all insured members',
+    ],
+  },
+  {
+    id: 'pol-2',
+    policyNumber: 'PP-MTR-551742',
+    title: 'Private Car Package',
+    category: 'Motor',
+    status: 'Active',
+    insurer: 'Northline Assurance',
+    holderName: 'Aarav Mehta',
+    sumInsured: 850000,
+    premium: 12750,
+    startDate: '2026-07-15',
+    endDate: '2027-07-14',
+    nominee: 'Sanya Mehta',
+    coverages: [
+      'Own damage from accident, fire and natural calamity',
+      'Third party liability as required by law',
+      'Zero depreciation on approved garage repairs',
+      'Roadside assistance and towing, round the clock',
+    ],
+  },
+  {
+    id: 'pol-3',
+    policyNumber: 'PP-TRV-330287',
+    title: 'International Travel Guard',
+    category: 'Travel',
+    status: 'Expired',
+    insurer: 'Meridian General Insurance',
+    holderName: 'Aarav Mehta',
+    sumInsured: 500000,
+    premium: 3200,
+    startDate: '2025-11-10',
+    endDate: '2026-02-08',
+    nominee: 'Sanya Mehta',
+    coverages: [
+      'Emergency medical expenses abroad',
+      'Trip cancellation and curtailment',
+      'Loss of checked-in baggage and passport',
+      'Flight delay beyond six hours',
+    ],
+  },
+  {
+    id: 'pol-4',
+    policyNumber: 'PP-LIF-882130',
+    title: 'Term Life Secure',
+    category: 'Life',
+    status: 'Active',
+    insurer: 'Crestview Life',
+    holderName: 'Aarav Mehta',
+    sumInsured: 10000000,
+    premium: 24500,
+    startDate: '2024-01-20',
+    endDate: '2044-01-19',
+    nominee: 'Sanya Mehta',
+    coverages: [
+      'Lump sum payout to the nominee on death',
+      'Terminal illness benefit of half the cover',
+      'Waiver of premium on permanent disability',
+      'Optional accidental death rider',
+    ],
+  },
+  {
+    id: 'pol-5',
+    policyNumber: 'PP-HME-614055',
+    title: 'Home Contents Cover',
+    category: 'Home',
+    status: 'Cancelled',
+    insurer: 'Northline Assurance',
+    holderName: 'Aarav Mehta',
+    sumInsured: 1500000,
+    premium: 7600,
+    startDate: '2026-02-01',
+    endDate: '2027-01-31',
+    nominee: 'Sanya Mehta',
+    coverages: [
+      'Burglary and theft of household contents',
+      'Fire, lightning and explosion damage',
+      'Electrical and electronic appliance breakdown',
+      'Temporary accommodation while repairs run',
+    ],
+  },
+  {
+    id: 'pol-6',
+    policyNumber: 'PP-HLT-447819',
+    title: 'Senior Care Health',
+    category: 'Health',
+    status: 'Active',
+    insurer: 'Crestview Life',
+    holderName: 'Aarav Mehta',
+    sumInsured: 700000,
+    premium: 21900,
+    startDate: '2026-09-05',
+    endDate: '2027-09-04',
+    nominee: 'Aarav Mehta',
+    coverages: [
+      'Cashless treatment at 7,400 network hospitals',
+      'Domiciliary treatment at home for 10 days',
+      'Pre-existing conditions after a 24 month wait',
+      'Second medical opinion on listed illnesses',
+    ],
+  },
+  {
+    id: 'pol-7',
+    policyNumber: 'PP-MTR-776203',
+    title: 'Two Wheeler Shield',
+    category: 'Motor',
+    status: 'Expired',
+    insurer: 'Northline Assurance',
+    holderName: 'Aarav Mehta',
+    sumInsured: 95000,
+    premium: 1850,
+    startDate: '2025-06-01',
+    endDate: '2026-05-31',
+    nominee: 'Sanya Mehta',
+    coverages: [
+      'Own damage and total loss cover',
+      'Third party liability as required by law',
+      'Personal accident cover for the owner-rider',
+    ],
+  },
+  {
+    id: 'pol-8',
+    policyNumber: 'PP-TRV-904366',
+    title: 'Domestic Trip Cover',
+    category: 'Travel',
+    status: 'Active',
+    insurer: 'Meridian General Insurance',
+    holderName: 'Aarav Mehta',
+    sumInsured: 300000,
+    premium: 1450,
+    startDate: '2026-11-20',
+    endDate: '2027-01-19',
+    nominee: 'Sanya Mehta',
+    coverages: [
+      'Hospitalisation while travelling in India',
+      'Trip cancellation for covered reasons',
+      'Baggage delay beyond twelve hours',
+    ],
+  },
+  {
+    id: 'pol-9',
+    policyNumber: 'PP-HME-220871',
+    title: 'Landlord Protect',
+    category: 'Home',
+    status: 'Cancelled',
+    insurer: 'Crestview Life',
+    holderName: 'Aarav Mehta',
+    sumInsured: 2200000,
+    premium: 9800,
+    startDate: '2025-03-01',
+    endDate: '2026-02-28',
+    nominee: 'Sanya Mehta',
+    coverages: [
+      'Structure cover against fire and flood',
+      'Loss of rent for up to six months',
+      'Public liability at the insured address',
+    ],
+  },
+];
+
+/**
+ * Three claims so the timeline can be seen in every state without having to
+ * submit anything first. `uri` is empty because these were never picked from a
+ * real device, which is also what makes the document tiles fall back to a
+ * file-type chip instead of a thumbnail.
+ */
+export const SEED_CLAIMS: Claim[] = [
+  {
+    id: 'clm-10052',
+    claimNumber: 'CLM-10052',
+    policyId: 'pol-2',
+    policyNumber: 'PP-MTR-551742',
+    claimType: 'Accident',
+    incidentDate: '2026-11-21',
+    description:
+      'Rear bumper and tail lamp damaged when another car reversed into the vehicle in a parking lot. The other driver shared insurance details on the spot.',
+    documents: [
+      {
+        id: 'doc-10052-1',
+        name: 'damage_photo_rear.jpg',
+        uri: '',
+        size: 824320,
+        mimeType: 'image/jpeg',
+      },
+      {
+        id: 'doc-10052-2',
+        name: 'garage_estimate.pdf',
+        uri: '',
+        size: 192512,
+        mimeType: 'application/pdf',
+      },
+    ],
+    status: 'Under review',
+    timeline: [
+      {
+        status: 'Submitted',
+        at: '2026-11-22T10:12:00.000Z',
+        note: 'Claim received. Reference number sent to your registered email.',
+      },
+      {
+        status: 'Under review',
+        at: '2026-11-24T06:45:00.000Z',
+        note: 'Surveyor assigned. Garage inspection scheduled.',
+      },
+    ],
+    createdAt: '2026-11-22T10:12:00.000Z',
+  },
+  {
+    id: 'clm-10043',
+    claimNumber: 'CLM-10043',
+    policyId: 'pol-1',
+    policyNumber: 'PP-HLT-229104',
+    claimType: 'Hospitalisation',
+    incidentDate: '2026-09-02',
+    description:
+      'Two night admission for dengue treatment at a network hospital. The cashless request was raised at the hospital desk and settled directly.',
+    documents: [
+      {
+        id: 'doc-10043-1',
+        name: 'discharge_summary.pdf',
+        uri: '',
+        size: 318464,
+        mimeType: 'application/pdf',
+      },
+      {
+        id: 'doc-10043-2',
+        name: 'final_bill.pdf',
+        uri: '',
+        size: 143360,
+        mimeType: 'application/pdf',
+      },
+      {
+        id: 'doc-10043-3',
+        name: 'lab_reports.jpg',
+        uri: '',
+        size: 657408,
+        mimeType: 'image/jpeg',
+      },
+    ],
+    status: 'Approved',
+    timeline: [
+      {
+        status: 'Submitted',
+        at: '2026-09-04T05:30:00.000Z',
+        note: 'Claim received. Reference number sent to your registered email.',
+      },
+      {
+        status: 'Under review',
+        at: '2026-09-05T09:15:00.000Z',
+        note: 'Documents verified against the hospital bill.',
+      },
+      {
+        status: 'Approved',
+        at: '2026-09-09T11:40:00.000Z',
+        note: 'Approved for 48,600 and settled directly with the hospital.',
+      },
+    ],
+    createdAt: '2026-09-04T05:30:00.000Z',
+  },
+  {
+    id: 'clm-10038',
+    claimNumber: 'CLM-10038',
+    policyId: 'pol-3',
+    policyNumber: 'PP-TRV-330287',
+    claimType: 'Trip cancellation',
+    incidentDate: '2026-01-18',
+    description:
+      'Return flight cancelled by the airline and the onward hotel booking could not be refunded. Claimed the hotel amount with the airport transfer.',
+    documents: [
+      {
+        id: 'doc-10038-1',
+        name: 'hotel_invoice.pdf',
+        uri: '',
+        size: 98304,
+        mimeType: 'application/pdf',
+      },
+    ],
+    status: 'Rejected',
+    timeline: [
+      {
+        status: 'Submitted',
+        at: '2026-01-20T12:00:00.000Z',
+        note: 'Claim received. Reference number sent to your registered email.',
+      },
+      {
+        status: 'Under review',
+        at: '2026-01-21T07:20:00.000Z',
+        note: 'Awaiting the airline cancellation confirmation.',
+      },
+      {
+        status: 'Rejected',
+        at: '2026-01-27T08:05:00.000Z',
+        note: 'Airline cancellation letter not received within 7 days. Reopen with the letter attached.',
+      },
+    ],
+    createdAt: '2026-01-20T12:00:00.000Z',
+  },
+];
