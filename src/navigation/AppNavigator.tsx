@@ -2,6 +2,7 @@ import React from 'react';
 import {StyleSheet, Text} from 'react-native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 import ClaimDetailScreen from '../screens/ClaimDetailScreen';
 import ClaimsListScreen from '../screens/ClaimsListScreen';
@@ -94,14 +95,28 @@ const renderClaimsIcon = ({focused}: {focused: boolean}) => (
   <TabIcon glyph={'●'} focused={focused} />
 );
 
+/** Height of the tab bar itself, before the system navigation bar is added. */
+const TAB_BAR_CONTENT_HEIGHT = 58;
+
 export default function AppNavigator() {
+  // The app draws edge to edge, so the tab bar has to reserve room for the
+  // system navigation bar itself. Without this the labels sit underneath the
+  // gesture pill or the three-button bar and get clipped.
+  const insets = useSafeAreaInsets();
+
   return (
     <Tabs.Navigator
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textSubtle,
-        tabBarStyle: styles.tabBar,
+        tabBarStyle: [
+          styles.tabBar,
+          {
+            height: TAB_BAR_CONTENT_HEIGHT + insets.bottom,
+            paddingBottom: insets.bottom + 6,
+          },
+        ],
         tabBarLabelStyle: styles.tabLabel,
       }}>
       <Tabs.Screen
@@ -125,8 +140,8 @@ export default function AppNavigator() {
 }
 
 const styles = StyleSheet.create({
-  // Height and bottom inset are left to the navigator so the bar clears the
-  // system navigation bar on edge-to-edge devices.
+  // Height and bottom padding are added at render time from the safe-area
+  // inset, since they depend on the device's navigation style.
   tabBar: {
     backgroundColor: colors.surface,
     borderTopColor: colors.border,
