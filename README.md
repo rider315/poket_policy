@@ -63,17 +63,29 @@ Requirements: Node 22+, JDK 17+, the Android SDK, and an emulator or a device
 with USB debugging on.
 
 ```bash
+git clone https://github.com/rider315/poket_policy.git
+cd poket_policy
 npm install          # once
 npm start            # Metro, in one terminal
-npm run android      # build and install the debug app
+npm run android      # build and install the debug app, in another
 ```
+
+Gradle needs to know where the Android SDK is. Opening the `android` folder in
+Android Studio writes that file for you; otherwise set `ANDROID_HOME`, or
+create `android/local.properties` yourself with a single line:
+
+```
+sdk.dir=/absolute/path/to/Android/Sdk
+```
+
+It is deliberately not in the repository, since the path differs per machine.
 
 To produce a release APK:
 
 ```bash
 cd android
 ./gradlew assembleRelease
-# android/app/build/outputs/apk/release/app-release.apk
+# android/app/build/outputs/apk/release/PolicyPocket.apk
 ```
 
 That builds native code for all four ABIs at once, which needs a fair amount
