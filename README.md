@@ -9,6 +9,12 @@ exercised; the iOS project is the untouched template.
 
 ---
 
+## Download
+
+[**PolicyPocket.apk**](release/PolicyPocket.apk) — install on any Android
+device. It is signed with the debug keystore, so Android will ask you to allow
+installs from unknown sources.
+
 ## Screens
 
 | | | |

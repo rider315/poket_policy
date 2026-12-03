@@ -78,3 +78,7 @@ yarn-error.log
 android/app/release/
 *.apk
 *.aab
+
+# ...except the published build, kept in the repo so it can be downloaded
+# directly without a release.
+!release/PolicyPocket.apk
