@@ -105,6 +105,16 @@ android {
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }
     }
+
+    // Name the built file after the app, so it arrives as PolicyPocket.apk
+    // rather than the default app-release.apk.
+    applicationVariants.all { variant ->
+        variant.outputs.all { output ->
+            output.outputFileName = variant.buildType.name == "release"
+                ? "PolicyPocket.apk"
+                : "PolicyPocket-${variant.buildType.name}.apk"
+        }
+    }
 }
 
 dependencies {
