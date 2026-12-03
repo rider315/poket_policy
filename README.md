@@ -9,6 +9,17 @@ exercised; the iOS project is the untouched template.
 
 ---
 
+## Screens
+
+| | | |
+|:--:|:--:|:--:|
+| ![Login](screenshots/01-login.png) | ![Policy list](screenshots/02-policy-list.png) | ![Search](screenshots/03-search.png) |
+| Login | Policy list | Search by policy number |
+| ![Filter](screenshots/04-filter.png) | ![Policy detail](screenshots/05-policy-detail.png) | ![Validation](screenshots/06-claim-validation.png) |
+| Filter by status | Policy detail | Form validation |
+| ![Claim form](screenshots/07-claim-form.png) | ![Claims list](screenshots/08-claims-list.png) | ![Claim detail](screenshots/09-claim-detail.png) |
+| Raise a claim | Claims with timeline | Claim status |
+
 ## Demo credentials
 
 ```
